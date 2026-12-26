@@ -1,0 +1,30 @@
+# ProposalPilot AI - Codex project configuration
+# Project-level settings for the Codex coding agent.
+# Docs: https://openai.com/codex/
+
+model = "gpt-5-codex"
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[project]
+name = "proposalpilot-ai"
+description = "AI Grant and RFP Response Automation Platform on Cloudflare Pages, Pages Functions and D1"
+
+[commands]
+install = "npm install"
+dev = "npm run dev"
+build = "npm run build"
+verify = "node scripts/verify.mjs https://proposalpilot-ai-8gi.pages.dev"
+
+[deploy]
+platform = "cloudflare-pages"
+project = "proposalpilot-ai"
+database = "proposalpilot-db"
+binding = "DB"
+live_url = "https://proposalpilot-ai-8gi.pages.dev"
+
+[rules]
+# Never commit secrets. .env stays gitignored and is scanned before push.
+# Demo has no login wall and no password. Production adds login with role checks.
+# Keep /features claims true: mark a failing claim Not built instead of leaving a false claim.
+# Sample data is synthetic and funders are fictional, labelled everywhere.
