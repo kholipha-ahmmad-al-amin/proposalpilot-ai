@@ -1,19 +1,37 @@
+<div align="center">
+
 # ProposalPilot AI
 
-**No mandatory requirement left behind. Every bid, checked before deadline.**
+### No mandatory requirement left behind. Every bid, checked before deadline.
 
-ProposalPilot AI is an AI Grant and RFP Response Automation Platform for Dhaka agency, NGO and SME bid teams of 2 to 8 people answering international grants, RFPs and tenders across languages and time zones. Every mandatory line of an opportunity becomes a tracked item with owner, evidence, status and a gate that blocks submission while anything mandatory is missing.
+**AI Grant and RFP Response Automation Platform for Dhaka agency, NGO and SME bid teams**
 
-- Live website: https://proposalpilot-ai-8gi.pages.dev
-- Feature claims F1 to F10: https://proposalpilot-ai-8gi.pages.dev/features
-- Demo as bid lead: https://proposalpilot-ai-8gi.pages.dev/demo-user
-- Demo as admin: https://proposalpilot-ai-8gi.pages.dev/demo-admin
-- Evaluation and audit: https://proposalpilot-ai-8gi.pages.dev/audit
-- Architecture: https://proposalpilot-ai-8gi.pages.dev/architecture
-- Pitch deck: https://proposalpilot-ai-8gi.pages.dev/pitchdeck
-- Repository: https://github.com/kholipha-ahmmad-al-amin/proposalpilot-ai
+[![Live Demo](https://img.shields.io/badge/Live-Demo-0a7ea4?style=for-the-badge)](https://proposalpilot-ai-8gi.pages.dev)
+[![Features F1 to F10](https://img.shields.io/badge/Features-F1_to_F10-2563eb?style=for-the-badge)](https://proposalpilot-ai-8gi.pages.dev/features)
+[![Evaluation](https://img.shields.io/badge/Evaluation-12_of_12-16a34a?style=for-the-badge)](https://proposalpilot-ai-8gi.pages.dev/audit)
+[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages%20%2B%20D1-f38020?style=for-the-badge)](https://proposalpilot-ai-8gi.pages.dev/architecture)
 
-Honest scope: this is a working demo on synthetic sample data with fictional funders, labelled everywhere. There is no login wall and no password in this demo; production adds login with role checks per API route. The AI layer is a deterministic rule engine with rule IDs and confidence, testable with no key. It does not submit to real portals, has no real funder integration and no real customers.
+[Live website](https://proposalpilot-ai-8gi.pages.dev) |
+[Demo as bid lead](https://proposalpilot-ai-8gi.pages.dev/demo-user) |
+[Demo as admin](https://proposalpilot-ai-8gi.pages.dev/demo-admin) |
+[Features](https://proposalpilot-ai-8gi.pages.dev/features) |
+[Audit](https://proposalpilot-ai-8gi.pages.dev/audit) |
+[Architecture](https://proposalpilot-ai-8gi.pages.dev/architecture) |
+[Pitch deck](https://proposalpilot-ai-8gi.pages.dev/pitchdeck)
+
+</div>
+
+ProposalPilot AI helps bid teams of 2 to 8 people answer international grants, RFPs and tenders across languages and time zones. Every mandatory line of an opportunity becomes a tracked item with owner, evidence, status and a gate that blocks submission while anything mandatory is missing.
+
+| The problem | What ProposalPilot does |
+|---|---|
+| Requirements hide in footnotes, annexes and portals | Extracts every requirement with source section and rule ID |
+| Evidence is hunted from old proposals at the last minute | Matches ranked evidence and flags expired documents |
+| A missing document is found two days before deadline | Readiness gate names blockers from day one and blocks Freeze |
+| Deadlines are lost across time zones | Shows Asia/Dhaka and funder time, red under 72 hours |
+| Drafts make claims with no proof | Drafts only from linked evidence, unsupported claims marked |
+
+> **Honest scope:** working demo on synthetic sample data with fictional funders, labelled everywhere. No login wall and no password in this demo; production adds login with role checks per API route. The AI layer is a deterministic rule engine with rule IDs and confidence, testable with no key. It does not submit to real portals, has no real funder integration and no real customers.
 
 ## Table of contents
 
@@ -107,7 +125,7 @@ Same origin only, JSON in and out, human error messages, never HTML errors.
 
 ## Diagrams
 
-All diagrams are Mermaid and render natively on GitHub.
+All diagrams are Mermaid and render natively on GitHub. The first four are shown open; the rest are in collapsible sections so the page stays fast and every diagram renders reliably.
 
 ### 1. Use case diagram
 
@@ -186,46 +204,28 @@ flowchart TB
 ```mermaid
 flowchart LR
     subgraph Frontend["React app"]
-        Landing["Landing and features"]
-        Dashboard["Dashboard"]
-        IntakeUI["Intake and eligibility"]
-        MatrixUI["Matrix and readiness"]
-        EvidenceUI["Evidence matcher"]
-        DraftUI["Draft generator"]
-        BudgetUI["Budget builder"]
-        AdminUI["Admin policy"]
-        AuditUI["Audit and evaluation"]
+        Pages["Landing dashboard intake matrix"]
+        Work["Evidence draft budget"]
+        AdminUI["Admin and audit"]
     end
     subgraph Backend["Pages Functions"]
         Router["Single API entry"]
-        AgentA["Agent A Intake Extractor"]
-        AgentB["Agent B Compliance Checker"]
-        AgentC["Agent C Evidence Matcher"]
-        AgentD["Agent D Draft Writer"]
-        AgentE["Agent E Supervisor"]
+        Agents["Agents A to D"]
+        Supervisor["Agent E Supervisor"]
         Rules["Rules R01 to R18"]
     end
-    Landing --> Router
-    Dashboard --> Router
-    IntakeUI --> Router
-    MatrixUI --> Router
-    EvidenceUI --> Router
-    DraftUI --> Router
-    BudgetUI --> Router
+    Pages --> Router
+    Work --> Router
     AdminUI --> Router
-    AuditUI --> Router
-    Router --> AgentA
-    Router --> AgentB
-    Router --> AgentC
-    Router --> AgentD
-    AgentA --> AgentE
-    AgentB --> AgentE
-    AgentC --> AgentE
-    AgentD --> AgentE
-    Rules --> AgentE
+    Router --> Agents
+    Agents --> Supervisor
+    Rules --> Supervisor
 ```
 
 ### 5. Deployment diagram
+
+<details>
+<summary>Show diagram: 5. Deployment diagram</summary>
 
 ```mermaid
 flowchart TB
@@ -244,7 +244,12 @@ flowchart TB
     User -->|"https proposalpilot-ai-8gi pages dev"| PagesProject
 ```
 
+</details>
+
 ### 6. Entity relationship diagram
+
+<details>
+<summary>Show diagram: 6. Entity relationship diagram</summary>
 
 ```mermaid
 erDiagram
@@ -256,34 +261,23 @@ erDiagram
     OPPORTUNITIES {
         text id PK
         text title
-        text funder
-        text type
-        text country
         text deadline_utc
         text funder_timezone
         real ceiling
-        text currency
-        text portal_url
         text state
     }
     REQUIREMENTS {
         text id PK
         text opportunity_id FK
-        text text
         text kind
-        text source_section
         text owner
         text status
-        text due_date
         text rule_id
     }
     EVIDENCE {
         text id PK
         text title
-        text type
-        text issued_date
         text expiry_date
-        text summary
     }
     REQUIREMENT_EVIDENCE {
         text requirement_id FK
@@ -293,18 +287,14 @@ erDiagram
     SECTIONS {
         text id PK
         text opportunity_id FK
-        text title
         int word_limit
-        text draft_text
         text status
     }
     BUDGET_LINES {
         text id PK
         text opportunity_id FK
         text category
-        real quantity
         real unit_cost
-        text currency
     }
     POLICIES {
         text key PK
@@ -312,30 +302,28 @@ erDiagram
     }
     RULES {
         text id PK
-        text topic
         int priority
-        text condition_text
-        text action_text
+        text topic
     }
     AUDIT_LOG {
         int id PK
-        text created_at
         text actor
         text action
-        text input_summary
-        text output_summary
         text rule_id
     }
     EVAL_RESULTS {
         int id PK
         text case_id
-        text expected
-        text actual
         int passed
     }
 ```
 
+</details>
+
 ### 7. Class and domain model diagram
+
+<details>
+<summary>Show diagram: 7. Class and domain model diagram</summary>
 
 ```mermaid
 classDiagram
@@ -400,7 +388,12 @@ classDiagram
     Requirement --> ReadinessGate
 ```
 
+</details>
+
 ### 8. Bid lifecycle state diagram
+
+<details>
+<summary>Show diagram: 8. Bid lifecycle state diagram</summary>
 
 ```mermaid
 stateDiagram-v2
@@ -424,9 +417,14 @@ stateDiagram-v2
     Withdrawn --> [*]
 ```
 
+</details>
+
 No Freeze with mandatory items missing. Submitted is locked; edits make a new version.
 
 ### 9. Activity diagram, bid workflow
+
+<details>
+<summary>Show diagram: 9. Activity diagram, bid workflow</summary>
 
 ```mermaid
 flowchart TD
@@ -448,7 +446,12 @@ flowchart TD
     Submit --> End2(["Track clarification and result"])
 ```
 
+</details>
+
 ### 10. Flowchart, readiness and Freeze gate
+
+<details>
+<summary>Show diagram: 10. Flowchart, readiness and Freeze gate</summary>
 
 ```mermaid
 flowchart TD
@@ -463,11 +466,16 @@ flowchart TD
     H -->|"no"| J["Freeze allowed for human approval"]
 ```
 
+</details>
+
 ### 11. Sequence diagram, intake extraction and eligibility
+
+<details>
+<summary>Show diagram: 11. Sequence diagram, intake extraction and eligibility</summary>
 
 ```mermaid
 sequenceDiagram
-    actor Lead as Bid Lead
+    participant Lead as Bid Lead
     participant UI as Intake page
     participant API as Pages Functions
     participant A as Agent A Extractor
@@ -489,11 +497,16 @@ sequenceDiagram
     API-->>UI: Recommendation with reasons
 ```
 
+</details>
+
 ### 12. Sequence diagram, evidence matching and draft
+
+<details>
+<summary>Show diagram: 12. Sequence diagram, evidence matching and draft</summary>
 
 ```mermaid
 sequenceDiagram
-    actor User as Contributor
+    participant User as Contributor
     participant UI as Evidence and Draft pages
     participant API as Pages Functions
     participant C as Agent C Matcher
@@ -513,11 +526,16 @@ sequenceDiagram
     API-->>UI: Draft with word count against limit
 ```
 
+</details>
+
 ### 13. Sequence diagram, admin policy change
+
+<details>
+<summary>Show diagram: 13. Sequence diagram, admin policy change</summary>
 
 ```mermaid
 sequenceDiagram
-    actor Admin as Demo Admin
+    participant Admin as Demo Admin
     participant UI as Admin page
     participant API as Pages Functions
     participant DB as D1
@@ -533,7 +551,12 @@ sequenceDiagram
     API-->>Dash: Freeze dates moved by new buffer
 ```
 
+</details>
+
 ### 14. Data flow diagram
+
+<details>
+<summary>Show diagram: 14. Data flow diagram</summary>
 
 ```mermaid
 flowchart LR
@@ -555,7 +578,12 @@ flowchart LR
     P4 --> Out
 ```
 
+</details>
+
 ### 15. Agent harness diagram
+
+<details>
+<summary>Show diagram: 15. Agent harness diagram</summary>
 
 ```mermaid
 flowchart TB
@@ -585,9 +613,14 @@ flowchart TB
     Human --> Audit
 ```
 
+</details>
+
 Agent limits: A cannot mark anything compliant, B cannot waive mandatory items, C cannot create evidence, D cannot invent performance, numbers, partners or results, E cannot approve its own output.
 
 ### 16. Evaluation flow diagram
+
+<details>
+<summary>Show diagram: 16. Evaluation flow diagram</summary>
 
 ```mermaid
 flowchart LR
@@ -600,9 +633,14 @@ flowchart LR
     Flag --> Report
 ```
 
+</details>
+
 Cases cover mandatory extraction, Freeze blocking, ineligible country, time zone conversion, word limit, indirect cap, ceiling, expired evidence, unsupported claim, file naming, unknown rule honesty and readiness arithmetic.
 
 ### 17. Launch roadmap Gantt
+
+<details>
+<summary>Show diagram: 17. Launch roadmap Gantt</summary>
 
 ```mermaid
 gantt
@@ -618,6 +656,8 @@ gantt
     Weekly bid clinic and checklist :c1, after b1, 42d
     Reach 100 teams or report why not :c2, after b1, 42d
 ```
+
+</details>
 
 ## Database schema summary
 
