@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS opportunities (id TEXT PRIMARY KEY, title TEXT, funder TEXT, type TEXT, country TEXT, deadline_utc TEXT, funder_timezone TEXT, ceiling REAL, currency TEXT, portal_url TEXT, state TEXT);
+CREATE TABLE IF NOT EXISTS requirements (id TEXT PRIMARY KEY, opportunity_id TEXT, text TEXT, kind TEXT, source_section TEXT, owner TEXT, status TEXT, due_date TEXT, rule_id TEXT);
+CREATE TABLE IF NOT EXISTS evidence (id TEXT PRIMARY KEY, title TEXT, type TEXT, issued_date TEXT, expiry_date TEXT, summary TEXT);
+CREATE TABLE IF NOT EXISTS requirement_evidence (requirement_id TEXT, evidence_id TEXT, strength REAL, PRIMARY KEY (requirement_id, evidence_id));
+CREATE TABLE IF NOT EXISTS sections (id TEXT PRIMARY KEY, opportunity_id TEXT, title TEXT, word_limit INTEGER, draft_text TEXT, status TEXT);
+CREATE TABLE IF NOT EXISTS budget_lines (id TEXT PRIMARY KEY, opportunity_id TEXT, category TEXT, quantity REAL, unit_cost REAL, currency TEXT);
+CREATE TABLE IF NOT EXISTS policies (key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS rules (id TEXT PRIMARY KEY, topic TEXT, priority INTEGER, condition_text TEXT, action_text TEXT);
+CREATE TABLE IF NOT EXISTS audit_log (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT, actor TEXT, action TEXT, input_summary TEXT, output_summary TEXT, rule_id TEXT);
+CREATE TABLE IF NOT EXISTS eval_results (id INTEGER PRIMARY KEY AUTOINCREMENT, case_id TEXT, expected TEXT, actual TEXT, passed INTEGER);

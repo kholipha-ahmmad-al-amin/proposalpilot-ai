@@ -1,0 +1,8 @@
+name = "proposalpilot-ai"
+compatibility_date = "2026-12-26"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "proposalpilot-db"
+database_id = "a182955b-c07b-4d26-a069-88c340fb24ed"
